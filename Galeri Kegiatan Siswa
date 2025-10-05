@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📸 Galeri Kegiatan Siswa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+      min-height: 100vh;
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+    
+    .neon-glow {
+      box-shadow: 0 0 20px rgba(30, 144, 255, 0.5);
+    }
+    
+    .neon-glow-purple {
+      box-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+    }
+    
+    .neon-glow-pink {
+      box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(45deg, #1E90FF, #00BFFF);
+      color: white;
+      border: none;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      background: linear-gradient(45deg, #FF69B4, #FF1493);
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px rgba(255, 105, 180, 0.6);
+    }
+    
+    .btn-category {
+      background: rgba(138, 43, 226, 0.2);
+      border: 1px solid rgba(138, 43, 226, 0.5);
+      color: #8A2BE2;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-category:hover {
+      background: rgba(255, 105, 180, 0.2);
+      border-color: #FF69B4;
+      color: #FF69B4;
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.4);
+    }
+    
+    .btn-category.active {
+      background: linear-gradient(45deg, #1E90FF, #00BFFF);
+      color: white;
+      box-shadow: 0 0 20px rgba(30, 144, 255, 0.5);
+    }
+    
+    .photo-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .photo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(255, 105, 180, 0.3);
+      border-color: rgba(255, 105, 180, 0.5);
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.6s ease-in-out;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .zoom-hover:hover {
+      transform: scale(1.05);
+      transition: 0.3s;
+    }
+    
+    @keyframes slide-up {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      color: white;
+      font-weight: 500;
+      z-index: 1000;
+      animation: slide-up 0.3s ease-in-out;
+      backdrop-filter: blur(10px);
+    }
+    
+    .toast.success { 
+      background: linear-gradient(45deg, #00ff88, #00cc6a);
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+    }
+    
+    .toast.error { 
+      background: linear-gradient(45deg, #ff4757, #ff3742);
+      box-shadow: 0 0 20px rgba(255, 71, 87, 0.4);
+    }
+    
+    .toast.warning { 
+      background: linear-gradient(45deg, #ffa502, #ff9500);
+      box-shadow: 0 0 20px rgba(255, 165, 2, 0.4);
+    }
+    
+    .comment {
+      background: rgba(30, 144, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(30, 144, 255, 0.3);
+      border-left: 4px solid #1E90FF;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .reply {
+      background: rgba(138, 43, 226, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(138, 43, 226, 0.3);
+      border-left: 3px solid #8A2BE2;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .modal-backdrop {
+      background: rgba(18, 18, 18, 0.8);
+      backdrop-filter: blur(5px);
+    }
+    
+    .delete-btn {
+      background: linear-gradient(45deg, #ff4757, #ff3742);
+      transition: all 0.3s ease;
+    }
+    
+    .delete-btn:hover {
+      background: linear-gradient(45deg, #FF69B4, #FF1493);
+      box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+    }
+    
+    .text-glow {
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+    
+    .input-glass {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+    
+    .input-glass::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+    
+    .input-glass:focus {
+      outline: none;
+      border-color: #1E90FF;
+      box-shadow: 0 0 15px rgba(30, 144, 255, 0.3);
+    }
+
+    .dashboard-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .dashboard-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(30, 144, 255, 0.3);
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, rgba(30, 144, 255, 0.2), rgba(138, 43, 226, 0.2));
+      border: 1px solid rgba(30, 144, 255, 0.3);
+    }
+  </style>
+</head>
+<body class="text-white">
+
+  <!-- Header Galeri -->
+  <header class="text-center py-12">
+    <div class="flex justify-center mb-4">
+      <div class="text-6xl neon-glow-pink">📸</div>
+    </div>
+    <h1 class="text-4xl font-bold text-glow mb-2">Galeri Digital</h1>
+    <p class="text-gray-300 text-lg">Dokumentasi kegiatan pembelajaran dan karya siswa</p>
+  </header>
+
+  <!-- Navigasi Kategori -->
+  <nav class="flex justify-center gap-4 flex-wrap mb-12 px-4">
+    <button id="btn-semua" onclick="filterGallery('semua')" class="btn-category active px-6 py-3 rounded-xl font-semibold transition-all duration-300">
+      📸 Semua Kegiatan
+    </button>
+    <button id="btn-museum" onclick="filterGallery('museum')" class="btn-category px-6 py-3 rounded-xl font-semibold transition-all duration-300">
+      🏛️ Kunjungan Museum
+    </button>
+    <button id="btn-proyek" onclick="filterGallery('proyek')" class="btn-category px-6 py-3 rounded-xl font-semibold transition-all duration-300">
+      📖 Proyek Sejarah
+    </button>
+    <button id="btn-karya" onclick="filterGallery('karya')" class="btn-category px-6 py-3 rounded-xl font-semibold transition-all duration-300">
+      🎨 Karya Siswa
+    </button>
+  </nav>
+
+  <!-- Admin Controls -->
+  <div class="text-center mb-12">
+    <div id="uploadBtn" class="hidden">
+      <button onclick="openUploadModal()" class="btn-primary px-8 py-4 rounded-xl font-semibold mr-4 neon-glow">
+        ➕ Upload Foto Baru
+      </button>
+      <button onclick="openDashboard()" class="px-8 py-4 rounded-xl font-semibold mr-4 bg-purple-600 hover:bg-purple-500 transition text-white neon-glow-purple">
+        📊 Dashboard Admin
+      </button>
+      <button onclick="openBackupModal()" class="px-8 py-4 rounded-xl font-semibold mr-4 bg-green-600 hover:bg-green-500 transition text-white">
+        ☁️ Backup ke Drive
+      </button>
+      <button onclick="logoutAdmin()" class="delete-btn px-8 py-4 rounded-xl font-semibold text-white">
+        🚪 Logout Admin
+      </button>
+    </div>
+    
+    <!-- Backup Reminder -->
+    <div id="backupReminder" class="hidden mt-6 max-w-2xl mx-auto glass-card rounded-xl p-6">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center">
+          <span class="text-2xl mr-3">⚠️</span>
+          <div>
+            <p class="font-semibold text-yellow-400">Backup Diperlukan!</p>
+            <p class="text-sm text-gray-300">Ada <span id="unbackedCount">0</span> foto yang belum dibackup ke Google Drive</p>
+          </div>
+        </div>
+        <button onclick="openBackupModal()" class="btn-primary px-4 py-2 rounded-lg text-sm neon-glow">
+          Backup Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grid Galeri -->
+  <main class="max-w-7xl mx-auto px-6 pb-12">
+    <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      <!-- Foto akan ditampilkan di sini -->
+    </div>
+    
+    <!-- Pesan kosong -->
+    <div id="empty-message" class="text-center py-20 hidden">
+      <div class="text-8xl mb-6 neon-glow-purple">📷</div>
+      <h3 class="text-2xl font-semibold text-glow mb-4">Belum ada foto</h3>
+      <p class="text-gray-400 text-lg">Upload foto pertama untuk memulai galeri</p>
+    </div>
+  </main>
+
+  <!-- Comment Section -->
+  <section class="max-w-5xl mx-auto px-6 pb-12">
+    <div class="glass-card rounded-2xl p-8">
+      <h3 class="text-2xl font-bold mb-6 text-glow">💬 Komentar</h3>
+      
+      <div class="comment-box mb-8">
+        <textarea id="commentInput" placeholder="Tulis komentar atau diskusi..." class="input-glass w-full rounded-xl p-4 h-24 resize-none mb-4"></textarea>
+        <div class="flex gap-3">
+          <input type="text" id="commentAuthor" placeholder="Nama Anda" class="input-glass px-4 py-2 rounded-lg flex-1">
+          <button onclick="addComment()" class="btn-primary px-6 py-3 rounded-xl font-semibold neon-glow">💬 Kirim</button>
+        </div>
+      </div>
+
+      <div id="comments-list" class="space-y-6">
+        <!-- Comments will be displayed here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Login Section -->
+  <section class="max-w-md mx-auto px-6 pb-12">
+    <div id="admin-login" class="glass-card rounded-2xl p-8">
+      <h2 class="text-2xl font-bold mb-6 text-center text-glow">🔐 Login Admin</h2>
+      <input type="text" id="username" placeholder="Username" class="input-glass w-full rounded-xl p-4 mb-4">
+      <input type="password" id="password" placeholder="Password" class="input-glass w-full rounded-xl p-4 mb-6">
+      <button onclick="loginAdmin()" class="btn-primary w-full px-6 py-4 rounded-xl font-semibold neon-glow">Login</button>
+    </div>
+  </section>
+
+  <!-- Dashboard Modal -->
+  <div id="dashboardModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50">
+    <div class="glass-card p-8 rounded-2xl max-w-6xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-8">
+        <h3 class="text-3xl font-bold text-glow">📊 Dashboard Admin</h3>
+        <button onclick="closeDashboard()" class="text-gray-400 hover:text-white text-2xl">✕</button>
+      </div>
+
+      <!-- Statistics Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="stat-card rounded-xl p-6 text-center">
+          <div class="text-3xl mb-2">📸</div>
+          <div class="text-2xl font-bold" id="totalPhotos">0</div>
+          <div class="text-sm text-gray-300">Total Foto</div>
+        </div>
+        <div class="stat-card rounded-xl p-6 text-center">
+          <div class="text-3xl mb-2">💬</div>
+          <div class="text-2xl font-bold" id="totalComments">0</div>
+          <div class="text-sm text-gray-300">Total Komentar</div>
+        </div>
+        <div class="stat-card rounded-xl p-6 text-center">
+          <div class="text-3xl mb-2">👥</div>
+          <div class="text-2xl font-bold" id="totalUsers">0</div>
+          <div class="text-sm text-gray-300">Pengguna Aktif</div>
+        </div>
+        <div class="stat-card rounded-xl p-6 text-center">
+          <div class="text-3xl mb-2">📅</div>
+          <div class="text-2xl font-bold" id="todayUploads">0</div>
+          <div class="text-sm text-gray-300">Upload Hari Ini</div>
+        </div>
+      </div>
+
+      <!-- Management Tabs -->
+      <div class="flex gap-4 mb-6">
+        <button onclick="showDashboardTab('photos')" id="tab-photos" class="btn-primary px-6 py-3 rounded-xl font-semibold">📸 Kelola Foto</button>
+        <button onclick="showDashboardTab('comments')" id="tab-comments" class="btn-category px-6 py-3 rounded-xl font-semibold">💬 Kelola Komentar</button>
+        <button onclick="showDashboardTab('analytics')" id="tab-analytics" class="btn-category px-6 py-3 rounded-xl font-semibold">📊 Analitik</button>
+      </div>
+
+      <!-- Dashboard Content -->
+      <div id="dashboard-content">
+        <!-- Content will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Upload -->
+  <div id="uploadModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50">
+    <div class="glass-card p-8 rounded-2xl w-96 mx-4 animate-[slide-up_0.3s_ease-in-out]">
+      <h3 class="text-2xl font-bold mb-6 text-glow">📸 Upload Foto Baru</h3>
+      <form id="uploadForm" class="space-y-6">
+        <div>
+          <label class="block text-sm font-medium mb-3 text-gray-300">Pilih Foto</label>
+          <input type="file" id="fotoInput" accept="image/*" required 
+            class="input-glass block w-full rounded-xl p-3">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-3 text-gray-300">Kategori</label>
+          <select id="kategoriInput" required class="input-glass w-full rounded-xl p-3">
+            <option value="">Pilih kategori...</option>
+            <option value="museum">🏛️ Kunjungan Museum</option>
+            <option value="proyek">📖 Proyek Sejarah</option>
+            <option value="karya">🎨 Karya Siswa</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-3 text-gray-300">Deskripsi</label>
+          <textarea id="descInput" placeholder="Tuliskan deskripsi foto..." required
+            class="input-glass w-full rounded-xl p-3 h-24 resize-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-4">
+          <button type="button" onclick="closeUploadModal()" 
+            class="px-6 py-3 bg-gray-600 rounded-xl hover:bg-gray-500 transition font-semibold">Batal</button>
+          <button type="submit" 
+            class="btn-primary px-6 py-3 rounded-xl font-semibold neon-glow">Upload</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Backup Modal -->
+  <div id="backupModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50">
+    <div class="glass-card p-8 rounded-2xl max-w-4xl w-full mx-4">
+      <h3 class="text-2xl font-bold mb-6 text-glow">☁️ Backup ke Google Drive</h3>
+      
+      <div class="mb-6 p-4 bg-blue-500 bg-opacity-20 rounded-xl border border-blue-500 border-opacity-30">
+        <p class="text-blue-300 mb-2"><strong>📁 Folder Google Drive:</strong></p>
+        <a href="https://drive.google.com/drive/folders/1zp39kbI6tSqtTYDSkg3eV6np9pJpfZ9b?usp=drive_link" 
+           target="_blank" rel="noopener noreferrer" 
+           class="text-blue-400 hover:text-blue-300 underline break-all">
+          📂 Galeri Kegiatan Siswa - Google Drive
+        </a>
+      </div>
+
+      <div class="mb-6">
+        <h4 class="font-semibold mb-4 text-lg">📋 Langkah-langkah Backup:</h4>
+        <ol class="list-decimal list-inside space-y-2 text-gray-300">
+          <li>Klik tombol "Download Semua Foto" di bawah</li>
+          <li>Buka folder Google Drive (link di atas)</li>
+          <li>Upload file foto yang sudah didownload</li>
+          <li>Klik "Tandai Sudah Backup" setelah selesai</li>
+        </ol>
+      </div>
+
+      <div id="photosList" class="mb-6 max-h-60 overflow-y-auto">
+        <h4 class="font-semibold mb-3">📸 Foto yang perlu dibackup:</h4>
+        <div id="unbackedPhotos" class="space-y-2">
+          <!-- Unbacked photos will be listed here -->
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center">
+        <button onclick="downloadAllPhotos()" class="btn-primary px-6 py-3 rounded-xl font-semibold neon-glow">
+          📥 Download Semua Foto
+        </button>
+        <div class="space-x-3">
+          <button onclick="markAsBackedUp()" class="px-6 py-3 bg-green-600 hover:bg-green-500 rounded-xl font-semibold transition text-white">
+            ✅ Tandai Sudah Backup
+          </button>
+          <button onclick="closeBackupModal()" class="px-6 py-3 bg-gray-600 hover:bg-gray-500 rounded-xl font-semibold transition text-white">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50">
+    <div class="glass-card p-8 rounded-2xl max-w-4xl w-full mx-4 text-center">
+      <img id="lightboxImg" src="" class="rounded-2xl mb-6 mx-auto max-h-96 w-auto">
+      <div class="text-left mb-6">
+        <p id="lightboxCategory" class="text-sm font-semibold mb-2 neon-glow-purple"></p>
+        <p id="lightboxDesc" class="text-gray-300 mb-3 text-lg"></p>
+        <p id="lightboxDate" class="text-xs text-gray-500"></p>
+      </div>
+      
+      <!-- Photo Comments -->
+      <div id="photoComments" class="text-left mb-6">
+        <h4 class="font-semibold mb-4">💬 Komentar untuk foto ini:</h4>
+        <div id="photoCommentsList" class="space-y-3 max-h-40 overflow-y-auto">
+          <!-- Photo-specific comments will be displayed here -->
+        </div>
+      </div>
+      
+      <button onclick="closeLightbox()" 
+        class="btn-primary px-8 py-3 rounded-xl font-semibold neon-glow">
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Enhanced Database Simulation
+    class GalleryDatabase {
+      constructor() {
+        this.photos = this.loadData('galleryPhotos', []);
+        this.comments = this.loadData('galleryComments', []);
+        this.users = this.loadData('galleryUsers', []);
+        this.analytics = this.loadData('galleryAnalytics', {
+          totalViews: 0,
+          dailyStats: {},
+          categoryStats: {}
+        });
+      }
+
+      loadData(key, defaultValue) {
+        try {
+          const data = localStorage.getItem(key);
+          return data ? JSON.parse(data) : defaultValue;
+        } catch (error) {
+          console.error(`Error loading ${key}:`, error);
+          return defaultValue;
+        }
+      }
+
+      saveData(key, data) {
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+          return true;
+        } catch (error) {
+          console.error(`Error saving ${key}:`, error);
+          return false;
+        }
+      }
+
+      // Photo operations
+      addPhoto(photoData) {
+        const photo = {
+          id: Date.now(),
+          ...photoData,
+          uploadDate: new Date().toISOString(),
+          uploadedBy: 'Ketut Ardana',
+          views: 0,
+          likes: 0
+        };
+        this.photos.unshift(photo);
+        this.saveData('galleryPhotos', this.photos);
+        this.updateAnalytics('photo_upload', photo.category);
+        return photo;
+      }
+
+      getPhotos(filter = 'semua') {
+        if (filter === 'semua') return this.photos;
+        return this.photos.filter(photo => photo.category === filter);
+      }
+
+      deletePhoto(photoId) {
+        this.photos = this.photos.filter(photo => photo.id !== photoId);
+        this.comments = this.comments.filter(comment => comment.photoId !== photoId);
+        this.saveData('galleryPhotos', this.photos);
+        this.saveData('galleryComments', this.comments);
+        return true;
+      }
+
+      // Comment operations
+      addComment(commentData) {
+        const comment = {
+          id: Date.now(),
+          ...commentData,
+          timestamp: new Date().toISOString(),
+          replies: []
+        };
+        this.comments.unshift(comment);
+        this.saveData('galleryComments', this.comments);
+        this.updateAnalytics('comment_add');
+        return comment;
+      }
+
+      addReply(commentId, replyData) {
+        const comment = this.comments.find(c => c.id === commentId);
+        if (comment) {
+          const reply = {
+            id: Date.now(),
+            ...replyData,
+            timestamp: new Date().toISOString()
+          };
+          comment.replies.push(reply);
+          this.saveData('galleryComments', this.comments);
+          return reply;
+        }
+        return null;
+      }
+
+      deleteComment(commentId) {
+        this.comments = this.comments.filter(comment => comment.id !== commentId);
+        this.saveData('galleryComments', this.comments);
+        return true;
+      }
+
+      getComments(photoId = null) {
+        if (photoId) {
+          return this.comments.filter(comment => comment.photoId === photoId);
+        }
+        return this.comments;
+      }
+
+      // Analytics
+      updateAnalytics(action, category = null) {
+        const today = new Date().toDateString();
+        
+        if (!this.analytics.dailyStats[today]) {
+          this.analytics.dailyStats[today] = {
+            uploads: 0,
+            comments: 0,
+            views: 0
+          };
+        }
+
+        switch (action) {
+          case 'photo_upload':
+            this.analytics.dailyStats[today].uploads++;
+            if (category) {
+              this.analytics.categoryStats[category] = (this.analytics.categoryStats[category] || 0) + 1;
+            }
+            break;
+          case 'comment_add':
+            this.analytics.dailyStats[today].comments++;
+            break;
+          case 'view':
+            this.analytics.dailyStats[today].views++;
+            this.analytics.totalViews++;
+            break;
+        }
+
+        this.saveData('galleryAnalytics', this.analytics);
+      }
+
+      getStats() {
+        const today = new Date().toDateString();
+        const todayStats = this.analytics.dailyStats[today] || { uploads: 0, comments: 0, views: 0 };
+        
+        return {
+          totalPhotos: this.photos.length,
+          totalComments: this.comments.reduce((total, comment) => total + 1 + comment.replies.length, 0),
+          totalUsers: new Set(this.comments.map(c => c.author)).size,
+          todayUploads: todayStats.uploads,
+          totalViews: this.analytics.totalViews,
+          categoryStats: this.analytics.categoryStats
+        };
+      }
+    }
+
+    // Initialize database
+    const db = new GalleryDatabase();
+    let currentFilter = 'semua';
+
+    // Load data when page loads
+    window.onload = function() {
+      displayPhotos();
+      displayComments();
+      
+      // Check admin status
+      if (localStorage.getItem("role") === "admin") {
+        document.getElementById("admin-login").style.display = "none";
+        document.getElementById("uploadBtn").classList.remove("hidden");
+        updateBackupReminder();
+      }
+      
+      db.updateAnalytics('view');
+    };
+
+    function openUploadModal() {
+      document.getElementById('uploadModal').classList.remove('hidden');
+    }
+
+    function closeUploadModal() {
+      document.getElementById('uploadForm').reset();
+      document.getElementById('uploadModal').classList.add('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+    }
+
+    function openLightbox(photo) {
+      if (typeof photo === 'string') {
+        photo = JSON.parse(photo);
+      }
+      document.getElementById('lightboxImg').src = photo.src;
+      document.getElementById('lightboxCategory').textContent = getCategoryName(photo.category);
+      document.getElementById('lightboxDesc').textContent = photo.description;
+      document.getElementById('lightboxDate').textContent = `Diupload: ${new Date(photo.uploadDate).toLocaleDateString('id-ID')}`;
+      
+      // Show photo-specific comments
+      displayPhotoComments(photo.id);
+      
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+
+    function displayPhotoComments(photoId) {
+      const photoComments = db.getComments(photoId);
+      const commentsList = document.getElementById('photoCommentsList');
+      
+      if (photoComments.length === 0) {
+        commentsList.innerHTML = '<p class="text-gray-400 text-sm">Belum ada komentar untuk foto ini.</p>';
+        return;
+      }
+
+      commentsList.innerHTML = photoComments.map(comment => `
+        <div class="bg-gray-700 bg-opacity-50 rounded-lg p-3">
+          <div class="flex justify-between items-start mb-2">
+            <span class="font-semibold text-sm text-blue-400">${comment.author}</span>
+            <span class="text-xs text-gray-500">${new Date(comment.timestamp).toLocaleDateString('id-ID')}</span>
+          </div>
+          <p class="text-sm text-gray-200">${comment.content}</p>
+        </div>
+      `).join('');
+    }
+
+    function getCategoryName(category) {
+      const names = {
+        'museum': '🏛️ Kunjungan Museum',
+        'proyek': '📖 Proyek Sejarah',
+        'karya': '🎨 Karya Siswa'
+      };
+      return names[category] || category;
+    }
+
+    function filterGallery(filter) {
+      currentFilter = filter;
+      
+      // Update button styles
+      document.querySelectorAll('nav button').forEach(btn => {
+        btn.className = 'btn-category px-6 py-3 rounded-xl font-semibold transition-all duration-300';
+      });
+      
+      const activeBtn = document.getElementById(`btn-${filter}`);
+      if (activeBtn) {
+        activeBtn.className = 'btn-category active px-6 py-3 rounded-xl font-semibold transition-all duration-300';
+      }
+      
+      displayPhotos();
+    }
+
+    function displayPhotos() {
+      const gallery = document.getElementById('gallery-grid');
+      const emptyMessage = document.getElementById('empty-message');
+      
+      const filteredPhotos = db.getPhotos(currentFilter);
+      
+      if (filteredPhotos.length === 0) {
+        gallery.innerHTML = '';
+        emptyMessage.classList.remove('hidden');
+        return;
+      }
+      
+      emptyMessage.classList.add('hidden');
+      gallery.innerHTML = '';
+      
+      filteredPhotos.forEach(photo => {
+        const photoElement = document.createElement('div');
+        photoElement.className = 'photo-card rounded-2xl overflow-hidden transition-all duration-300 fade-in relative';
+        photoElement.innerHTML = `
+          ${localStorage.getItem("role") === "admin" ? `
+            <button onclick="deletePhoto(${photo.id})" class="delete-btn absolute top-3 right-3 p-3 rounded-full hover:scale-110 transition-all duration-300 z-10" title="Hapus Foto">
+              🗑️
+            </button>
+          ` : ''}
+          <img src="${photo.src}" alt="${photo.description}" 
+               class="w-full h-56 object-cover zoom-hover cursor-pointer" onclick="openLightbox(${JSON.stringify(photo).replace(/"/g, '&quot;')})">
+          <div class="p-6">
+            <p class="text-sm font-semibold mb-2 neon-glow-purple">${getCategoryName(photo.category)}</p>
+            <p class="text-gray-200 font-medium mb-3 line-clamp-2">${photo.description}</p>
+            <p class="text-xs text-gray-500">${new Date(photo.uploadDate).toLocaleDateString('id-ID')}</p>
+          </div>
+        `;
+        
+        gallery.appendChild(photoElement);
+      });
+    }
+
+    function displayComments() {
+      const commentsList = document.getElementById('comments-list');
+      const comments = db.getComments();
+      
+      if (comments.length === 0) {
+        commentsList.innerHTML = '<p class="text-gray-400 text-center">Belum ada diskusi. Mulai diskusi pertama!</p>';
+        return;
+      }
+
+      commentsList.innerHTML = comments.map(comment => `
+        <div class="comment rounded-xl p-6">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <span class="font-semibold text-blue-400">${comment.author}</span>
+              <span class="text-xs text-gray-500 ml-2">${new Date(comment.timestamp).toLocaleDateString('id-ID')}</span>
+            </div>
+            ${localStorage.getItem("role") === "admin" ? `
+              <button onclick="deleteComment(${comment.id})" class="text-red-400 hover:text-red-300 text-sm">🗑️</button>
+            ` : ''}
+          </div>
+          <p class="mb-4 text-gray-200">${comment.content}</p>
+          <div class="flex gap-3 mb-4">
+            <button onclick="replyComment(${comment.id})" class="px-4 py-2 bg-blue-500 bg-opacity-20 text-blue-400 rounded-lg text-sm hover:bg-opacity-30 transition border border-blue-500 border-opacity-30">↩️ Balas</button>
+          </div>
+          <div class="replies space-y-3">
+            ${comment.replies.map(reply => `
+              <div class="reply rounded-xl p-4">
+                <div class="flex justify-between items-start mb-2">
+                  <span class="font-semibold text-purple-400 text-sm">${reply.author}</span>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs text-gray-500">${new Date(reply.timestamp).toLocaleDateString('id-ID')}</span>
+                    ${localStorage.getItem("role") === "admin" ? `
+                      <button onclick="deleteReply(${comment.id}, ${reply.id})" class="text-red-400 hover:text-red-300 text-xs">🗑️</button>
+                    ` : ''}
+                  </div>
+                </div>
+                <p class="text-gray-200 text-sm">${reply.content}</p>
+              </div>
+            `).join('')}
+          </div>
+          <div id="reply-box-${comment.id}" class="reply-box hidden mt-4"></div>
+        </div>
+      `).join('');
+    }
+
+    // Handle form upload
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const fileInput = document.getElementById('fotoInput');
+      const description = document.getElementById('descInput').value;
+      const category = document.getElementById('kategoriInput').value;
+      
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+          const photoData = {
+            src: e.target.result,
+            description: description,
+            category: category
+          };
+          
+          db.addPhoto(photoData);
+          displayPhotos();
+          closeUploadModal();
+          
+          showNotification('Foto berhasil diupload! 📸');
+          showToast('💡 Jangan lupa backup foto ke Google Drive!', 'warning');
+          updateBackupReminder();
+        };
+        
+        reader.readAsDataURL(fileInput.files[0]);
+      }
+    });
+
+    function updateBackupReminder() {
+      if (localStorage.getItem("role") !== "admin") return;
+      
+      const backedUpPhotos = JSON.parse(localStorage.getItem('backedUpPhotos') || '[]');
+      const unbackedPhotos = db.photos.filter(photo => !backedUpPhotos.includes(photo.id));
+      
+      const reminderDiv = document.getElementById('backupReminder');
+      const countSpan = document.getElementById('unbackedCount');
+      
+      if (unbackedPhotos.length > 0) {
+        countSpan.textContent = unbackedPhotos.length;
+        reminderDiv.classList.remove('hidden');
+      } else {
+        reminderDiv.classList.add('hidden');
+      }
+    }
+
+    function openBackupModal() {
+      const backedUpPhotos = JSON.parse(localStorage.getItem('backedUpPhotos') || '[]');
+      const unbackedPhotos = db.photos.filter(photo => !backedUpPhotos.includes(photo.id));
+      
+      const unbackedList = document.getElementById('unbackedPhotos');
+      unbackedList.innerHTML = '';
+      
+      if (unbackedPhotos.length === 0) {
+        unbackedList.innerHTML = '<p class="text-green-400">✅ Semua foto sudah dibackup!</p>';
+      } else {
+        unbackedPhotos.forEach(photo => {
+          const photoItem = document.createElement('div');
+          photoItem.className = 'flex items-center space-x-3 p-2 bg-gray-700 bg-opacity-50 rounded-lg';
+          photoItem.innerHTML = `
+            <img src="${photo.src}" class="w-12 h-12 object-cover rounded">
+            <div class="flex-1">
+              <p class="text-sm font-medium">${photo.description}</p>
+              <p class="text-xs text-gray-400">${getCategoryName(photo.category)} • ${new Date(photo.uploadDate).toLocaleDateString('id-ID')}</p>
+            </div>
+          `;
+          unbackedList.appendChild(photoItem);
+        });
+      }
+      
+      document.getElementById('backupModal').classList.remove('hidden');
+    }
+
+    function closeBackupModal() {
+      document.getElementById('backupModal').classList.add('hidden');
+    }
+
+    function downloadAllPhotos() {
+      const backedUpPhotos = JSON.parse(localStorage.getItem('backedUpPhotos') || '[]');
+      const unbackedPhotos = db.photos.filter(photo => !backedUpPhotos.includes(photo.id));
+      
+      if (unbackedPhotos.length === 0) {
+        showToast("Tidak ada foto baru untuk didownload ℹ️", "warning");
+        return;
+      }
+
+      unbackedPhotos.forEach((photo, index) => {
+        setTimeout(() => {
+          const link = document.createElement('a');
+          link.href = photo.src;
+          link.download = `galeri_${photo.category}_${photo.id}.jpg`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }, index * 500);
+      });
+
+      showToast(`Mengunduh ${unbackedPhotos.length} foto... 📥`, "success");
+    }
+
+    function markAsBackedUp() {
+      const backedUpPhotos = JSON.parse(localStorage.getItem('backedUpPhotos') || '[]');
+      const unbackedPhotos = db.photos.filter(photo => !backedUpPhotos.includes(photo.id));
+      
+      if (unbackedPhotos.length === 0) {
+        showToast("Tidak ada foto baru untuk ditandai ℹ️", "warning");
+        return;
+      }
+
+      const allPhotoIds = db.photos.map(photo => photo.id);
+      localStorage.setItem('backedUpPhotos', JSON.stringify(allPhotoIds));
+      
+      updateBackupReminder();
+      closeBackupModal();
+      showToast("Semua foto ditandai sudah backup! ✅", "success");
+    }
+
+    function openDashboard() {
+      updateDashboardStats();
+      showDashboardTab('photos');
+      document.getElementById('dashboardModal').classList.remove('hidden');
+    }
+
+    function closeDashboard() {
+      document.getElementById('dashboardModal').classList.add('hidden');
+    }
+
+    function updateDashboardStats() {
+      const stats = db.getStats();
+      document.getElementById('totalPhotos').textContent = stats.totalPhotos;
+      document.getElementById('totalComments').textContent = stats.totalComments;
+      document.getElementById('totalUsers').textContent = stats.totalUsers;
+      document.getElementById('todayUploads').textContent = stats.todayUploads;
+    }
+
+    function showDashboardTab(tab) {
+      // Update tab buttons
+      document.querySelectorAll('[id^="tab-"]').forEach(btn => {
+        btn.className = 'btn-category px-6 py-3 rounded-xl font-semibold';
+      });
+      document.getElementById(`tab-${tab}`).className = 'btn-primary px-6 py-3 rounded-xl font-semibold';
+
+      const content = document.getElementById('dashboard-content');
+      
+      switch(tab) {
+        case 'photos':
+          content.innerHTML = `
+            <div class="space-y-4">
+              <h4 class="text-xl font-semibold mb-4">📸 Manajemen Foto</h4>
+              <div class="grid gap-4">
+                ${db.photos.map(photo => `
+                  <div class="dashboard-card rounded-xl p-4 flex items-center gap-4">
+                    <img src="${photo.src}" class="w-16 h-16 object-cover rounded-lg">
+                    <div class="flex-1">
+                      <p class="font-medium">${photo.description}</p>
+                      <p class="text-sm text-gray-400">${getCategoryName(photo.category)} • ${new Date(photo.uploadDate).toLocaleDateString('id-ID')}</p>
+                    </div>
+                    <button onclick="deletePhoto(${photo.id})" class="delete-btn px-3 py-2 rounded-lg text-sm">🗑️ Hapus</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+        case 'comments':
+          content.innerHTML = `
+            <div class="space-y-4">
+              <h4 class="text-xl font-semibold mb-4">💬 Manajemen Komentar</h4>
+              <div class="space-y-4">
+                ${db.comments.map(comment => `
+                  <div class="dashboard-card rounded-xl p-4">
+                    <div class="flex justify-between items-start mb-2">
+                      <div>
+                        <span class="font-medium text-blue-400">${comment.author}</span>
+                        <span class="text-sm text-gray-400 ml-2">${new Date(comment.timestamp).toLocaleDateString('id-ID')}</span>
+                      </div>
+                      <button onclick="deleteComment(${comment.id})" class="delete-btn px-3 py-1 rounded text-sm">🗑️</button>
+                    </div>
+                    <p class="text-gray-200 mb-2">${comment.content}</p>
+                    <p class="text-xs text-gray-500">${comment.replies.length} balasan</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+        case 'analytics':
+          const stats = db.getStats();
+          content.innerHTML = `
+            <div class="space-y-6">
+              <h4 class="text-xl font-semibold mb-4">📊 Analitik & Statistik</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="dashboard-card rounded-xl p-6">
+                  <h5 class="font-semibold mb-4">📈 Statistik Kategori</h5>
+                  ${Object.entries(stats.categoryStats).map(([category, count]) => `
+                    <div class="flex justify-between items-center mb-2">
+                      <span>${getCategoryName(category)}</span>
+                      <span class="font-bold text-blue-400">${count}</span>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="dashboard-card rounded-xl p-6">
+                  <h5 class="font-semibold mb-4">👁️ Aktivitas</h5>
+                  <div class="space-y-2">
+                    <div class="flex justify-between">
+                      <span>Total Views:</span>
+                      <span class="font-bold text-green-400">${stats.totalViews}</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span>Pengguna Aktif:</span>
+                      <span class="font-bold text-purple-400">${stats.totalUsers}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+      }
+    }
+
+    function showNotification(message) {
+      const notification = document.createElement('div');
+      notification.className = 'toast success';
+      notification.textContent = message;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.remove();
+      }, 3000);
+    }
+
+    function showToast(message, type) {
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+      
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+
+    function loginAdmin() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+
+      if (user === "Ketut Ardana" && pass === "Ketut2001") {
+        localStorage.setItem("role", "admin");
+        showToast("Login berhasil ✅", "success");
+        document.getElementById("admin-login").style.display = "none";
+        document.getElementById("uploadBtn").classList.remove("hidden");
+        displayPhotos();
+        displayComments();
+        updateBackupReminder();
+      } else {
+        showToast("Username/Password salah ❌", "error");
+      }
+    }
+
+    function logoutAdmin() {
+      localStorage.removeItem("role");
+      showToast("Logout berhasil ✅", "success");
+      document.getElementById("admin-login").style.display = "block";
+      document.getElementById("uploadBtn").classList.add("hidden");
+      document.getElementById("backupReminder").classList.add("hidden");
+      displayPhotos();
+      displayComments();
+    }
+
+    function addComment() {
+      const input = document.getElementById("commentInput").value;
+      const author = document.getElementById("commentAuthor").value;
+      
+      if (input.trim() === "" || author.trim() === "") {
+        showToast("Nama dan komentar harus diisi ⚠️", "warning");
+        return;
+      }
+      
+      db.addComment({
+        content: input,
+        author: author,
+        photoId: null // General comment
+      });
+      
+      displayComments();
+      showToast("Komentar berhasil ditambahkan ✅", "success");
+      document.getElementById("commentInput").value = "";
+      document.getElementById("commentAuthor").value = "";
+    }
+
+    function replyComment(commentId) {
+      const replyBox = document.getElementById(`reply-box-${commentId}`);
+      replyBox.classList.remove('hidden');
+      replyBox.innerHTML = `
+        <div class="glass-card rounded-xl p-4">
+          <input type="text" placeholder="Nama Anda" class="input-glass w-full rounded-lg p-3 mb-3" id="reply-author-${commentId}">
+          <textarea placeholder="Tulis balasan..." class="input-glass w-full rounded-lg p-3 mb-3 h-20 resize-none" id="reply-content-${commentId}"></textarea>
+          <div class="flex gap-3">
+            <button onclick="sendReply(${commentId})" class="btn-primary px-4 py-2 rounded-lg text-sm font-semibold">💬 Kirim</button>
+            <button onclick="cancelReply(${commentId})" class="px-4 py-2 bg-gray-600 rounded-lg text-sm hover:bg-gray-500 transition font-semibold">Batal</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function sendReply(commentId) {
+      const author = document.getElementById(`reply-author-${commentId}`).value;
+      const content = document.getElementById(`reply-content-${commentId}`).value;
+      
+      if (author.trim() === "" || content.trim() === "") {
+        showToast("Nama dan balasan harus diisi ⚠️", "warning");
+        return;
+      }
+      
+      db.addReply(commentId, {
+        author: author,
+        content: content
+      });
+      
+      displayComments();
+      showToast("Balasan berhasil ditambahkan ✅", "success");
+    }
+
+    function cancelReply(commentId) {
+      const replyBox = document.getElementById(`reply-box-${commentId}`);
+      replyBox.classList.add('hidden');
+      replyBox.innerHTML = '';
+    }
+
+    function deleteComment(commentId) {
+      if (localStorage.getItem("role") !== "admin") {
+        showToast("Hanya admin yang dapat menghapus komentar ❌", "error");
+        return;
+      }
+      
+      db.deleteComment(commentId);
+      displayComments();
+      showToast("Komentar berhasil dihapus ✅", "success");
+      
+      // Update dashboard if open
+      if (!document.getElementById('dashboardModal').classList.contains('hidden')) {
+        updateDashboardStats();
+      }
+    }
+
+    function deletePhoto(photoId) {
+      if (localStorage.getItem("role") !== "admin") {
+        showToast("Hanya admin yang dapat menghapus foto ❌", "error");
+        return;
+      }
+      
+      db.deletePhoto(photoId);
+      displayPhotos();
+      updateBackupReminder();
+      showToast("Foto berhasil dihapus 🗑️", "success");
+      
+      // Update dashboard if open
+      if (!document.getElementById('dashboardModal').classList.contains('hidden')) {
+        updateDashboardStats();
+        showDashboardTab('photos');
+      }
+      
+      // Close dashboard if open
+      if (!document.getElementById('dashboardModal').classList.contains('hidden')) {
+        closeDashboard();
+      }
+    }
+
+    // Close modals when clicking outside
+    document.getElementById('uploadModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeUploadModal();
+      }
+    });
+
+    document.getElementById('backupModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeBackupModal();
+      }
+    });
+
+    document.getElementById('dashboardModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeDashboard();
+      }
+    });
+
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeLightbox();
+      }
+    });
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeUploadModal();
+        closeBackupModal();
+        closeDashboard();
+        closeLightbox();
+      }
+    });
+  </script>
+
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98988b8360585f33',t:'MTc1OTYyMTQ0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
